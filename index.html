@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lexishots</title>
+<title>Lexishots | Wedding, Event, Portrait &amp; Music Video Photographer and Videographer</title>
+<meta name="google-site-verification" content="mkKDNKzXm7tYRkVureitnBr69QKLV66mqOFrKVbIdjk" />
+<meta name="description" content="Lexishots offers wedding, engagement, event, birthday, portrait, headshot, maternity, music video, brand and sports photography and videography. See prices, book online and lock in your date with a 30% deposit.">
+<link rel="canonical" href="https://lexishots.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lexishots">
+<meta property="og:title" content="Lexishots | Photography &amp; Videography">
+<meta property="og:description" content="Weddings, events, portraits, music videos, brands and sports. See packages and book your date online.">
+<meta property="og:url" content="https://lexishots.vercel.app/">
+<meta property="og:image" content="https://lexishots.vercel.app/ev2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Lexishots","description":"Photography and videography for weddings, events, portraits, music videos, brands and sports.","url":"https://lexishots.vercel.app/","image":"https://lexishots.vercel.app/ev2.jpg","telephone":"+1-410-591-6820","email":"nuwel25th@gmail.com","priceRange":"$150-$2500","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:00"}],"makesOffer":[{"@type":"Offer","name":"Wedding photo + film bundle","price":"2500","priceCurrency":"USD"},{"@type":"Offer","name":"Wedding photography","price":"1800","priceCurrency":"USD"},{"@type":"Offer","name":"Headshots","price":"150","priceCurrency":"USD"},{"@type":"Offer","name":"Maternity session","price":"195","priceCurrency":"USD"},{"@type":"Offer","name":"Birthday and event photography","price":"225","priceCurrency":"USD"}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -352,7 +365,7 @@ $('mq').innerHTML=[...CATS,...CATS].map(c=>`<span>${c}</span>`).join('');
 let cur='All';
 const chips=['All',...new Set(WORK.map(w=>w[1]))];
 const drawChips=()=>$('chips').innerHTML=chips.map(c=>`<button class="chip${c===cur?' on':''}" data-c="${c}">${c}</button>`).join('');
-const drawGrid=()=>$('grid').innerHTML=WORK.filter(w=>cur==='All'||w[1]===cur).map(([t,k,v,sz,[a,b],src,po],i)=>`<button class="tile ${cur==='All'||src?sz:''}" aria-label="${t}"${src&&v?` data-v="${src}"`:src?` data-i="${src}"`:''}>${src&&!v?`<img class="art" src="${src.split('|')[0]}" alt="${t}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:src?`<video class="art" src="${src.split('|')[0]}" poster="${po||''}" autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video>`:`<div class="art" style="background:radial-gradient(circle at ${30+i*7%50}% ${25+i*11%50}%,${a},transparent 60%),linear-gradient(${i*37}deg,${b},#0d0e12)"></div>`}<span class="kind">${k}</span>${v?'<span class="play"></span>':''}<div class="cap"><b>${t}</b><small>${v?(src&&src.includes('|')?src.split('|').length+' films':'Film'):src&&src.includes('|')?src.split('|').length+' photos':'Photo series'}</small></div></button>`).join('');
+const drawGrid=()=>$('grid').innerHTML=WORK.filter(w=>cur==='All'||w[1]===cur).map(([t,k,v,sz,[a,b],src,po],i)=>`<button class="tile ${cur==='All'||src?sz:''}" aria-label="${t}"${src&&v?` data-v="${src}"`:src?` data-i="${src}"`:''}>${src&&!v?`<img class="art" src="${src.split('|')[0]}" alt="${t} by Lexishots, ${k.toLowerCase()} photography" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:src?`<video class="art" src="${src.split('|')[0]}" poster="${po||''}" autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video>`:`<div class="art" style="background:radial-gradient(circle at ${30+i*7%50}% ${25+i*11%50}%,${a},transparent 60%),linear-gradient(${i*37}deg,${b},#0d0e12)"></div>`}<span class="kind">${k}</span>${v?'<span class="play"></span>':''}<div class="cap"><b>${t}</b><small>${v?(src&&src.includes('|')?src.split('|').length+' films':'Film'):src&&src.includes('|')?src.split('|').length+' photos':'Photo series'}</small></div></button>`).join('');
 $('grid').onclick=e=>{const ti=e.target.closest('[data-i]');if(ti){gal=ti.dataset.i.split('|');gi=0;vid=0;$('lbn').style.display=gal.length>1?'flex':'none';$('lbi').src=gal[0];$('lbi').style.display='block';$('lbv').style.display='none';$('lb').classList.add('on');return}const tl=e.target.closest('[data-v]');if(!tl)return;const lb=$('lb'),lv=$('lbv');gal=tl.dataset.v.split('|');gi=0;vid=1;$('lbi').style.display='none';$('lbn').style.display=gal.length>1?'flex':'none';lv.style.display='block';lv.src=gal[0];lb.classList.add('on');lv.play().catch(()=>{})};
 let gal=[],gi=0,vid=0;const step=d=>{if(gal.length<2)return;gi=(gi+d+gal.length)%gal.length;if(vid){const lv=$('lbv');lv.src=gal[gi];lv.play().catch(()=>{})}else $('lbi').src=gal[gi]};
 $('lbp').onclick=e=>{e.stopPropagation();step(-1)};$('lbf').onclick=e=>{e.stopPropagation();step(1)};
