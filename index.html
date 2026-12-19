@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexishots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0e12;--bg2:#15171d;--ink:#f1efe9;--mute:#9a9ca6;--line:#2a2d36;--rec:#ff3b30;--sil:#c9ccd6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,52px);font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--ink);background:none;color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:.25s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--rec);border-color:var(--rec);color:#fff}
+.btn.red:hover{background:#fff;color:var(--rec);border-color:#fff}
+:focus-visible{outline:2px solid var(--rec);outline-offset:3px}
+.sample{font-size:13px;color:var(--mute);margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:.3s}
+nav.on{background:rgba(13,14,18,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{font:800 20px Syne,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.ap{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--rec) 0 60deg,var(--ink) 60deg 120deg,var(--rec) 120deg 180deg,var(--ink) 180deg 240deg,var(--rec) 240deg 300deg,var(--ink) 300deg);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-weight:500;color:var(--sil)}
+.links a:hover{color:var(--ink)}
+.links .btn{color:#fff;min-height:42px}
+#mb{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;font-size:24px;cursor:pointer}
+@media(max-width:860px){#mb{display:block}.links{position:fixed;inset:72px 0 auto;flex-direction:column;background:var(--bg);padding:24px;border-bottom:1px solid var(--line);display:none}.links.open{display:flex}}
+</style>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><span class="ap"></span><span id="brand">Lexishots</span></a>
+  <button id="mb" aria-label="Menu">☰</button>
+  <div class="links" id="links">
+    <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#book">Book</a>
+    <a class="btn red" href="#pay">Payments</a>
+  </div>
+</div></nav>
+
+<style>
+#top{position:relative;height:100svh;min-height:600px;overflow:hidden;padding:0}
+.fallback{position:absolute;inset:-10%;background:radial-gradient(60% 50% at 30% 40%,#3b1d2e,transparent 70%),radial-gradient(50% 60% at 75% 60%,#10324a,transparent 70%),radial-gradient(40% 40% at 55% 25%,#5a2a16,transparent 70%),#0a0b0e;animation:drift 18s ease-in-out infinite alternate;filter:saturate(1.2)}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.1)}}
+#hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grain{position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,18,.4),transparent 30%,transparent 55%,var(--bg))}
+.vf{position:absolute;inset:88px 24px 24px;pointer-events:none;font:600 13px Manrope,monospace;letter-spacing:.04em}
+.vf i{position:absolute;width:34px;height:34px;border:2px solid rgba(255,255,255,.7)}
+.vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.rec{position:absolute;top:10px;left:50px;display:flex;align-items:center;gap:8px}
+.rec b{width:11px;height:11px;border-radius:50%;background:var(--rec);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.tc{position:absolute;top:10px;right:50px}
+.meta{position:absolute;bottom:10px;right:50px;color:rgba(255,255,255,.75)}
+.cross{position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);opacity:.5}
+.cross::before,.cross::after{content:"";position:absolute;background:#fff}
+.cross::before{left:50%;top:0;bottom:0;width:1px}.cross::after{top:50%;left:0;right:0;height:1px}
+.hero-t{position:absolute;left:0;right:0;bottom:12%}
+.hero-t h1{font-size:clamp(46px,9vw,124px);font-weight:800;letter-spacing:-.02em;max-width:11ch}
+.hero-t h1 span{-webkit-text-stroke:1.5px var(--ink);color:transparent}
+.hero-t p{max-width:46ch;color:var(--sil);font-size:18px;margin:20px 0 28px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+</style>
+<section id="top">
+  <div class="fallback"></div>
+  <video id="hv" autoplay muted loop playsinline preload="auto" src="hero.mp4"></video>
+  <div class="grain"></div><div class="shade"></div>
+  <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i>
+    <div class="rec"><b></b>REC</div><div class="tc" id="tc">00:00:00:00</div>
+    <div class="meta">4K · 24 FPS · ISO 800 · f/1.8</div><div class="cross"></div></div>
+  <div class="hero-t"><div class="wrap">
+    <h1>Every moment, <span>in frame.</span></h1>
+    <p>Photography and film for weddings, brands, artists, events, homes and everything in between. You bring the story. We bring the light.</p>
+    <div class="row"><a class="btn red" href="#book">Book a shoot</a><a class="btn" href="#work">See the work</a></div>
+  </div></div>
+</section>
+
+<style>
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.marq div{display:flex;gap:48px;width:max-content;animation:roll 40s linear infinite;font:800 clamp(22px,3vw,34px) Syne,sans-serif;color:var(--sil)}
+.marq span::after{content:"●";color:var(--rec);margin-left:48px;font-size:.5em;vertical-align:middle}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--sil);font:600 14px Manrope,sans-serif;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));grid-auto-rows:220px;gap:14px}
+.tile{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;border:0;padding:0;color:#fff;text-align:left;font:inherit}
+.tile.tall{grid-row:span 2}.tile.wide{grid-column:span 2}
+@media(max-width:640px){.tile.wide{grid-column:auto}}
+.tile .art{position:absolute;inset:0;transition:transform .6s}
+.tile:hover .art{transform:scale(1.07)}
+.tile .cap{position:absolute;inset:auto 0 0;padding:18px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.tile .cap b{display:block;font:800 20px Syne,sans-serif}
+.tile .cap small{color:#ddd}
+.tile .kind{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:999px}
+.tile .play{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.tile .play::after{content:"";border-left:12px solid #111;border-block:8px solid transparent;margin-left:3px}
+</style>
+<section id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><div class="chips" id="chips"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<style>
+#lb{position:fixed;inset:0;z-index:50;background:rgba(5,6,8,.92);display:none;align-items:center;justify-content:center;padding:24px}
+#lb.on{display:flex}
+#lbv{max-width:100%;max-height:90svh;border-radius:14px;background:#000}
+#lbx{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:22px;cursor:pointer}
+</style>
+<div id="lb" role="dialog" aria-label="Video player"><button id="lbx" aria-label="Close">✕</button><video id="lbv" controls playsinline loop></video><img id="lbi" alt="" style="display:none;max-width:100%;max-height:90svh;border-radius:14px"><div id="lbn" style="display:none;position:absolute;top:16px;left:16px;gap:12px"><button id="lbp" aria-label="Previous" style="width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer">‹</button><button id="lbf" aria-label="Next" style="width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer">›</button></div></div>
+
+<style>
+#services{background:var(--bg2)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:40px}
+.svc div{background:var(--bg2);padding:28px;transition:.3s}
+.svc div:hover{background:#1c1f27}
+.svc h3{font-size:22px;margin:14px 0 8px}
+.svc p{color:var(--mute);margin:0;font-size:15px}
+.svc svg{width:36px;height:36px;stroke:var(--rec);fill:none;stroke-width:1.6}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:56px}
+.card{border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.card.hot{border-color:var(--rec);box-shadow:0 0 0 1px var(--rec),0 30px 80px -40px var(--rec)}
+.card h3{font-size:24px}
+.price{font:800 44px Syne,sans-serif}
+.price small{font:500 15px Manrope,sans-serif;color:var(--mute)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--sil);flex:1}
+.card li::before{content:"✓";color:var(--rec);margin-right:10px;font-weight:700}
+.tag{font-size:11px;font-weight:700;background:var(--rec);color:#fff;padding:3px 9px;border-radius:999px;vertical-align:middle}
+.menu{display:grid}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:52px}
+.mi:last-child{border-bottom:0}
+a.mi:hover b{color:var(--rec)}
+.mi b{font-weight:700}
+.mi small{display:block;color:var(--mute);font-size:13px}
+.mi em{font:800 20px Syne,sans-serif;font-style:normal;white-space:nowrap}
+.mi.best em{color:var(--rec)}
+.mi em{flex:none}
+.mi.q{flex-direction:column;align-items:flex-start;gap:8px}
+.mi.q em{font:700 15px Manrope,sans-serif;color:var(--rec);border:1px solid var(--rec);border-radius:999px;padding:4px 12px}
+</style>
+<section id="services"><div class="wrap">
+  <h2>What we shoot</h2>
+  <div class="svc" id="svc"></div>
+  <div class="head" style="margin:72px 0 0"><h2>Packages</h2><p style="color:var(--mute);margin:0;max-width:40ch">Every project starts with a 30% deposit to lock in your date. Custom quotes for anything not listed.</p></div>
+  <div class="pk" id="pk"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:48px;counter-reset:s}
+.step{padding:28px 24px 28px 0;border-top:2px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;top:-2px;left:0;width:40%;height:2px;background:var(--rec)}
+.step h3{font-size:22px;margin:14px 0 8px}
+.step p{color:var(--mute);margin:0}
+.step em{font-style:normal;font:800 14px Syne,sans-serif;color:var(--rec)}
+</style>
+<section id="process"><div class="wrap">
+  <h2>From idea to final cut</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+#book{background:linear-gradient(135deg,#1a0f12,var(--bg) 60%)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--sil)}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--rec);outline:none}
+.note{grid-column:1/-1;padding:16px;border-radius:12px;background:#1d2a1f;color:#bfe8c4;display:none}
+.contact p{color:var(--sil)}
+.contact b{display:block;font:800 20px Syne,sans-serif;color:var(--ink)}
+</style>
+<section id="book"><div class="wrap split">
+  <div class="contact">
+    <h2>Let's make something.</h2>
+    <p>Tell us about your project and we'll reply within 24 hours with availability and a quote.</p>
+    <p style="margin-top:32px"><b>Email</b><a id="em" href="mailto:nuwel25th@gmail.com">nuwel25th@gmail.com</a></p>
+    <p><b>Phone</b><a id="ph" href="tel:+14105916820">(410) 591-6820</a></p>
+    <p><b>Hours</b>Open 7 days a week · 8am–11pm</p>
+  </div>
+  <form id="bf">
+    <label>Name<input id="f-name" required autocomplete="name"></label>
+    <label>Email<input id="f-email" type="email" required autocomplete="email"></label>
+    <label>Phone<input id="f-phone" type="tel" autocomplete="tel"></label>
+    <label>Type of shoot<select id="f-type"></select></label>
+    <label>Date<input id="f-date" type="date"></label>
+    <label>Location<input id="f-loc" placeholder="City or venue"></label>
+    <label>Budget<select id="f-bud"><option>Under $500</option><option>$500–$1,500</option><option>$1,500–$3,000</option><option>$3,000+</option></select></label>
+    <label class="full">Tell us the story<textarea id="f-msg" placeholder="What are we shooting, and how should it feel?"></textarea></label>
+    <div style="grid-column:1/-1"><button class="btn red" type="submit" id="bsend">Send request</button></div>
+    <div class="note" id="bn"></div>
+  </form>
+</div></section>
+
+<style>
+#pay{background:var(--bg2)}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin:32px 0}
+.tabs button{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:none;color:var(--sil);font:700 15px Manrope,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--rec);color:#fff}
+.pane{display:none}.pane.on{display:block}
+.ticket{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+@media(max-width:760px){.ticket{grid-template-columns:minmax(0,1fr)}}
+.ticket>div{padding:32px}
+.ticket .stub{background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.03) 10px 11px),#191b22;border-left:2px dashed var(--line);display:flex;flex-direction:column;gap:12px}
+@media(max-width:760px){.ticket .stub{border-left:0;border-top:2px dashed var(--line)}}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:none;color:var(--ink);font:inherit;text-align:left;min-height:56px}
+.opt.on{border-color:var(--rec);background:rgba(255,59,48,.08)}
+.opt>span:last-child{white-space:nowrap;flex:none;font-weight:700}
+.opt b{font-family:Syne,sans-serif}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--sil)}
+.sum span:last-child{text-align:right;white-space:nowrap}
+.sum.big.q span:last-child{font:700 18px Manrope,sans-serif;color:var(--sil)}
+.sum.big{font:800 34px Syne,sans-serif;color:var(--ink);border-top:1px solid var(--line);padding-top:14px}
+.lock{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.pmsg{font-size:14px;color:#ffb4ae;display:none}
+.inv{display:grid;gap:14px;max-width:520px}
+</style>
+<section id="pay"><div class="wrap">
+  <h2>Payments</h2>
+  <p style="color:var(--mute);max-width:56ch">Lock in your date with a deposit, or settle an invoice. Checkout runs on Stripe, so card details never touch this site.</p>
+  <div class="tabs" role="tablist">
+    <button class="on" data-p="dep" role="tab">Book &amp; pay deposit</button>
+    <button data-p="inv" role="tab">Pay an invoice</button>
+  </div>
+
+  <div class="pane on" id="p-dep"><div class="ticket">
+    <div><h3 style="font-size:24px">Choose your package</h3>
+      <p style="color:var(--sil);margin:18px 0 10px;font-weight:600">1. What are you booking?</p>
+      <div class="chips" id="pcat"></div>
+      <p style="color:var(--sil);margin:22px 0 0;font-weight:600">2. Pick your package</p>
+      <div class="opts" id="plist"></div>
+      <p style="color:var(--mute);font-size:14px">Add-ons and any balance are settled on the day of your shoot.</p></div>
+    <div class="stub">
+      <span style="color:var(--mute);font-size:14px">Your booking</span>
+      <b id="s-name" style="font:800 24px Syne,sans-serif">—</b>
+      <div class="sum"><span>Package total</span><span id="s-tot">$0</span></div>
+      <div class="sum"><span>Balance due on shoot day</span><span id="s-bal">$0</span></div>
+      <div class="sum big"><span>Deposit</span><span id="s-dep">$0</span></div>
+      <a class="btn red" id="paybtn" href="#pay" style="justify-content:center">Pay deposit securely</a>
+      <p class="pmsg" id="pm1"></p>
+      <span class="lock">🔒 Secured by Stripe · Cards, Apple Pay, Google Pay</span>
+    </div>
+  </div></div>
+
+  <div class="pane" id="p-inv"><div class="ticket"><div>
+    <div class="inv">
+      <h3 style="font-size:24px">Settle an invoice</h3>
+      <label>Invoice number<input id="i-num" placeholder="e.g. INV-1042"></label>
+      <label>Name on invoice<input id="i-name" autocomplete="name"></label>
+      <label>Amount due (USD)<input id="i-amt" type="number" min="1" step="0.01" inputmode="decimal" placeholder="e.g. 450"></label>
+      <a class="btn red" id="invbtn" href="#pay" style="justify-content:center">Continue to secure payment</a>
+      <p class="pmsg" id="pm2"></p>
+    </div></div>
+    <div class="stub"><span style="color:var(--mute);font-size:14px">How it works</span>
+      <p style="margin:0;color:var(--sil)">Every invoice we send includes a secure Stripe link. You can also continue here and enter the amount on the next screen.</p>
+      <span class="lock">🔒 Receipts sent by email automatically</span></div>
+  </div></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:56px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer h2{font-size:clamp(36px,7vw,84px)}
+footer p{color:var(--mute);margin:0}
+</style>
+<footer><div class="wrap">
+  <h2>Roll camera.</h2>
+  <div><p>(410) 591-6820 · nuwel25th@gmail.com</p><p>Open 7 days · 8am–11pm</p><p>© <span id="yr"></span> <span id="brand2">Lexishots</span>. All rights reserved.</p></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// --- Edit these to customise ---
+const CATS=['Weddings','Music videos','Events','Portraits','Sports','Products'];
+const WORK=[
+ ['Wedding films','Weddings',1,'tall',['#f6b26b','#7a2e3b'],'wd1.mp4|wd2.mp4|wd3.mp4|wd4.mp4','wd1.jpg'],
+ ['Mirror light','Music videos',1,'tall',['#ff3b8d','#1b1464'],'mv1.mp4','mv1.jpg'],
+ ['Portrait sessions','Portraits',0,'tall',['#d5a6bd','#2b2b2b'],'pt1.jpg|pt2.jpg|pt3.jpg|pt4.jpg|pt5.jpg|pt6.jpg|pt7.jpg'],
+ ['Celebrations & graduations','Events',0,'wide',['#ffd966','#3d0c11'],'ev2.jpg|ev1.jpg|ev3.jpg|ev4.jpg'],
+ ['Nightlife & parties','Events',0,'wide',['#ff3b30','#1a0f12'],'ev6.jpg|ev5.jpg|ev7.jpg|ev8.jpg'],
+ ['Off-road & outdoors','Sports',0,'tall',['#2b6cb0','#0d0e12'],'sp1.jpg|sp2.jpg|sp3.jpg|sp4.jpg']
+];
+const SVC=[
+ ['Weddings & engagements','Full-day coverage, cinematic highlight films and heirloom albums.','M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z'],
+ ['Music videos','Concept, lighting, performance and edit for artists of every size.','M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zm12-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3z'],
+ ['Brand & commercial','Ads, social content and product films that sell.','M3 11l18-7v16L3 13zM7 13v5h4'],
+ ['Events','Conferences, parties, galas, graduations and concerts.','M4 5h16v15H4zM4 10h16M9 3v4M15 3v4'],
+ ['Portraits & headshots','Personal branding, family, maternity and graduation.','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0'],
+ ['Sports & action','Highlight reels, recruiting tapes and game day coverage.','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18']
+];
+const PKG=[
+ {id:'wph',c:'Weddings',n:'Wedding photography',p:1800,d:'6 hours · online gallery'},
+ {id:'wvid',c:'Weddings',n:'Wedding film',p:1500,d:'Cinematic highlight film'},
+ {id:'wboth',c:'Weddings',n:'Photo + film bundle',p:2500,d:'Full photo coverage and highlight film',hot:1},
+ {id:'eng',c:'Weddings',n:'Engagement session',p:250,d:'90 min · 2 locations · 40 photos'},
+ {id:'mv',c:'Music videos',n:'Music video',p:0,d:'Priced by video type: performance, concept, lyric or full production',quote:1},
+ {id:'soc',c:'Brand & commercial',n:'Social content for brands',p:250,d:'3 Reels or TikToks'},
+ {id:'com',c:'Brand & commercial',n:'Short commercial',p:500,d:'Scripted brand spot',from:1},
+ {id:'bday',c:'Events',n:'Birthdays, showers & gender reveals',p:225,d:'Photos · 2 hours · $85 each extra hour'},
+ {id:'dinner',c:'Events',n:'Private dinners & small events',p:200,d:'Photos · $100/hr · 2-hour minimum'},
+ {id:'evid',c:'Events',n:'Event highlight film',p:300,d:'Video · 2 hours · 1–2 minute edit'},
+ {id:'head',c:'Portraits & headshots',n:'Headshots',p:150,d:'30 min · 5 retouched photos'},
+ {id:'solo',c:'Portraits & headshots',n:'Solo or graduation portraits',p:150,d:'1 hour · 25 edited photos'},
+ {id:'fam',c:'Portraits & headshots',n:'Couples or family',p:175,d:'1 hour · 30 edited photos'},
+ {id:'mat',c:'Portraits & headshots',n:'Maternity',p:195,d:'1 hour · 30 edited photos'},
+ {id:'newb',c:'Portraits & headshots',n:'Newborn',p:225,d:'In-home · 2 hours'},
+ {id:'spph',c:'Sports & action',n:'Game day photos',p:225,d:'2 hours · 40 edited photos'},
+ {id:'sphl',c:'Sports & action',n:'Highlight reel',p:300,d:'Game or season · 1–2 minute edit'}
+];
+const ADDONS=[['Extra hour','$85'],['48-hour rush delivery','$75'],['Travel beyond 25 miles','Quoted']];
+const STEPS=[['Discover','A quick call to learn your vision, audience and budget.'],['Plan','Shot list, locations, schedule and mood board, all agreed upfront.'],['Shoot','We show up early, light it right and direct with ease.'],['Deliver','Edited photos and films, color graded and ready to share.']];
+const DEPOSIT=0.30;
+const SB_URL='https://pkqmmgcnkzokzdzysrmu.supabase.co',SB_KEY='sb_publishable_hx53SBzQaiYYMYi1OL3k3w_DBUPrUJu',OWNER_EMAIL='nuwel25th@gmail.com';
+// ---
+
+$('yr').textContent=new Date().getFullYear();
+const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>40),{passive:true});
+$('mb').onclick=()=>$('links').classList.toggle('open');
+$('links').onclick=e=>{if(e.target.tagName==='A')$('links').classList.remove('open')};
+
+// timecode
+const t0=performance.now();
+const tick=()=>{const s=(performance.now()-t0)/1000,f=Math.floor(s*24)%24,p=n=>String(n).padStart(2,'0');$('tc').textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(Math.floor(s)%60)}:${p(f)}`;requestAnimationFrame(tick)};tick();
+const hv=$('hv');hv.addEventListener('error',()=>hv.remove());
+
+$('mq').innerHTML=[...CATS,...CATS].map(c=>`<span>${c}</span>`).join('');
+
+// portfolio
+let cur='All';
+const chips=['All',...new Set(WORK.map(w=>w[1]))];
+const drawChips=()=>$('chips').innerHTML=chips.map(c=>`<button class="chip${c===cur?' on':''}" data-c="${c}">${c}</button>`).join('');
+const drawGrid=()=>$('grid').innerHTML=WORK.filter(w=>cur==='All'||w[1]===cur).map(([t,k,v,sz,[a,b],src,po],i)=>`<button class="tile ${cur==='All'||src?sz:''}" aria-label="${t}"${src&&v?` data-v="${src}"`:src?` data-i="${src}"`:''}>${src&&!v?`<img class="art" src="${src.split('|')[0]}" alt="${t}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:src?`<video class="art" src="${src.split('|')[0]}" poster="${po||''}" autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video>`:`<div class="art" style="background:radial-gradient(circle at ${30+i*7%50}% ${25+i*11%50}%,${a},transparent 60%),linear-gradient(${i*37}deg,${b},#0d0e12)"></div>`}<span class="kind">${k}</span>${v?'<span class="play"></span>':''}<div class="cap"><b>${t}</b><small>${v?(src&&src.includes('|')?src.split('|').length+' films':'Film'):src&&src.includes('|')?src.split('|').length+' photos':'Photo series'}</small></div></button>`).join('');
+$('grid').onclick=e=>{const ti=e.target.closest('[data-i]');if(ti){gal=ti.dataset.i.split('|');gi=0;vid=0;$('lbn').style.display=gal.length>1?'flex':'none';$('lbi').src=gal[0];$('lbi').style.display='block';$('lbv').style.display='none';$('lb').classList.add('on');return}const tl=e.target.closest('[data-v]');if(!tl)return;const lb=$('lb'),lv=$('lbv');gal=tl.dataset.v.split('|');gi=0;vid=1;$('lbi').style.display='none';$('lbn').style.display=gal.length>1?'flex':'none';lv.style.display='block';lv.src=gal[0];lb.classList.add('on');lv.play().catch(()=>{})};
+let gal=[],gi=0,vid=0;const step=d=>{if(gal.length<2)return;gi=(gi+d+gal.length)%gal.length;if(vid){const lv=$('lbv');lv.src=gal[gi];lv.play().catch(()=>{})}else $('lbi').src=gal[gi]};
+$('lbp').onclick=e=>{e.stopPropagation();step(-1)};$('lbf').onclick=e=>{e.stopPropagation();step(1)};
+const closeLb=()=>{const lv=$('lbv');lv.pause();lv.removeAttribute('src');lv.load();$('lb').classList.remove('on')};
+$('lb').onclick=e=>{if(e.target.id==='lb'||e.target.id==='lbx')closeLb()};
+addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('chips').onclick=e=>{const c=e.target.dataset.c;if(c){cur=c;drawChips();drawGrid()}};
+drawChips();drawGrid();
+
+$('svc').innerHTML=SVC.map(([h,p,d])=>`<div><svg viewBox="0 0 24 24"><path d="${d}"/></svg><h3>${h}</h3><p>${p}</p></div>`).join('');
+const money=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:0});
+const pr=k=>k.quote?'Custom quote':(k.from?'from ':'')+money(k.p);
+const GROUPS=[...new Set(PKG.map(k=>k.c))];
+$('pk').innerHTML=GROUPS.map(g=>`<div class="card${g==='Weddings'?' hot':''}"><h3>${g}</h3><div class="menu">${PKG.filter(k=>k.c===g).map(k=>`<a class="mi${k.hot?' best':''}${k.quote?' q':''}" href="#pay" data-k="${k.id}"><span><b>${k.n}</b>${k.hot?' <span class="tag">Best value</span>':''}<small>${k.d}</small></span><em>${pr(k)}</em></a>`).join('')}</div></div>`).join('')
+ +`<div class="card"><h3>Add-ons</h3><div class="menu">${ADDONS.map(([a,b])=>`<div class="mi"><span><b>${a}</b></span><em>${b}</em></div>`).join('')}</div><p style="color:var(--mute);font-size:14px;margin:0">Tap any package to book it and pay your deposit.</p></div>`;
+$('steps').innerHTML=STEPS.map(([h,p],i)=>`<div class="step"><em>Step ${i+1}</em><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('f-type').innerHTML=SVC.map(s=>`<option>${s[0]}</option>`).join('')+'<option>Something else</option>';
+
+// booking form
+$('bf').addEventListener('submit',async e=>{e.preventDefault();const n=$('bn'),btn=$('bsend');
+ const b={name:$('f-name').value.trim(),email:$('f-email').value.trim(),phone:$('f-phone').value.trim()||null,shoot_type:$('f-type').value,package:sel?sel.n:null,shoot_date:$('f-date').value||null,location:$('f-loc').value.trim()||null,budget:$('f-bud').value,message:$('f-msg').value.trim()||null};
+ btn.disabled=true;btn.textContent='Sending…';let ok=false;
+ try{const r=await fetch(SB_URL+'/rest/v1/bookings',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)});ok=r.ok}catch(_){}
+ try{const r2=await fetch('https://formsubmit.co/ajax/'+OWNER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New Lexishots booking: '+b.shoot_type,_template:'table',_replyto:b.email,Name:b.name,Email:b.email,Phone:b.phone||'',Shoot:b.shoot_type,Package:b.package||'',Date:b.shoot_date||'',Location:b.location||'',Budget:b.budget,Message:b.message||''})});ok=ok||r2.ok}catch(_){}
+ btn.disabled=false;btn.textContent='Send request';n.style.display='block';
+ if(ok){n.style.background='#1d2a1f';n.style.color='#bfe8c4';n.textContent=`Thanks, ${b.name.split(' ')[0]}! Your request is in. We'll reply within 24 hours. Want to lock in your date now? Pay your deposit in Payments below.`;$('bf').reset()}
+ else{n.style.background='#3a1a1a';n.style.color='#ffb4ae';n.textContent='Something went wrong sending your request. Please call or text (410) 591-6820, or email nuwel25th@gmail.com.'}});
+
+// payments
+let sel=PKG.find(k=>k.hot)||PKG[0];
+$('pcat').onclick=e=>{const g=e.target.dataset.g;if(g){sel=PKG.find(k=>k.c===g);drawOpts()}};
+$('plist').onclick=e=>{const o=e.target.closest('.opt');if(o){sel=PKG.find(k=>k.id===o.dataset.k);drawOpts()}};
+const drawOpts=()=>{$('pcat').innerHTML=GROUPS.map(g=>`<button class="chip${g===sel.c?' on':''}" data-g="${g}">${g}</button>`).join('');$('plist').innerHTML=PKG.filter(k=>k.c===sel.c).map(k=>`<button class="opt${k===sel?' on':''}" data-k="${k.id}"><span><b>${k.n}</b><br><small style="color:var(--mute)">${k.d}</small></span><span>${pr(k)}</span></button>`).join('');
+ const d=Math.round(sel.p*DEPOSIT),q=sel.quote;$('s-name').textContent=sel.n;$('s-tot').textContent=q?'Custom quote':money(sel.p);$('s-dep').textContent=q?'30% of quote':money(d);$('s-dep').parentNode.classList.toggle('q',!!q);$('s-bal').textContent=q?'Rest of quote':money(sel.p-d);
+ const b=$('paybtn');b.textContent=q?'Request a quote':'Pay deposit securely';b.href=q?'#book':'#pay';$('pm1').style.display='none';};
+$('pk').onclick=e=>{const a=e.target.closest('[data-k]');if(a){sel=PKG.find(k=>k.id===a.dataset.k);drawOpts();showPane('dep')}};
+const checkout=async(body,btn,msg)=>{const m=$(msg),old=btn.textContent;m.style.display='none';btn.textContent='Opening secure checkout…';
+ try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(r.ok&&d.url){location.href=d.url;return}throw new Error(d.error||'')}
+ catch(err){m.textContent=(err.message||'Checkout is unavailable right now.')+' Please call or text (410) 591-6820 to pay.';m.style.display='block'}btn.textContent=old};
+$('paybtn').onclick=e=>{if(sel.quote){const t=$('f-type');const o=[...t.options].find(x=>/music/i.test(x.text));if(o)t.value=o.value;return}e.preventDefault();checkout({pkg:sel.id},$('paybtn'),'pm1')};
+$('invbtn').onclick=e=>{e.preventDefault();const a=parseFloat($('i-amt').value),m=$('pm2');if(!(a>=1)){m.textContent='Enter the amount on your invoice.';m.style.display='block';return}checkout({amount:Math.round(a*100),invoice:$('i-num').value.trim(),name:$('i-name').value.trim()},$('invbtn'),'pm2')};
+{const q=new URLSearchParams(location.search);if(q.get('paid')){const n=document.createElement('div');n.textContent=q.get('paid')==='invoice'?'Payment received. Thank you! A receipt is on its way to your email.':'Deposit received. Your date is locked in! A receipt is on its way to your email.';n.style.cssText='position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:60;background:#1d2a1f;color:#bfe8c4;padding:14px 20px;border-radius:12px;max-width:92vw;font-weight:600';document.body.append(n);setTimeout(()=>n.remove(),9000);history.replaceState(null,'',location.pathname)}}
+const showPane=p=>{document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p))};
+document.querySelector('.tabs').onclick=e=>{const p=e.target.dataset.p;if(p)showPane(p)};
+drawOpts();
+}
+</script>
+</body>
+</html>
