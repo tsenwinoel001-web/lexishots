@@ -23,7 +23,7 @@ const DEPOSIT = 0.3;
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = (process.env.STRIPE_SECRET_KEY || '').trim();
   if (!key) return res.status(503).json({ error: 'Online checkout is being set up.' });
 
   let body = req.body || {};
@@ -67,7 +67,10 @@ module.exports = async (req, res) => {
       body: p.toString()
     });
     const d = await r.json();
-    if (!r.ok) return res.status(502).json({ error: 'Checkout could not start.' });
+    if (!r.ok) {
+      console.error('Stripe error', r.status, d && d.error && d.error.type, d && d.error && d.error.code, d && d.error && d.error.message, 'key prefix:', key.slice(0, 8));
+      return res.status(502).json({ error: 'Checkout could not start.' });
+    }
     return res.status(200).json({ url: d.url });
   } catch {
     return res.status(502).json({ error: 'Checkout could not start.' });
