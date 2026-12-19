@@ -350,7 +350,7 @@ const SB_URL='https://pkqmmgcnkzokzdzysrmu.supabase.co',SB_KEY='sb_publishable_h
 // ---
 
 $('yr').textContent=new Date().getFullYear();
-const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>40),{passive:true});
+const nav=$('nav'),navOn=()=>nav.classList.toggle('on',scrollY>40);addEventListener('scroll',navOn,{passive:true});addEventListener('load',navOn);addEventListener('hashchange',()=>setTimeout(navOn,50));navOn();
 $('mb').onclick=()=>$('links').classList.toggle('open');
 $('links').onclick=e=>{if(e.target.tagName==='A')$('links').classList.remove('open')};
 
